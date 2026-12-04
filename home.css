@@ -1,95 +1,742 @@
+/* Home Composition: Luminous Atelier & iOS Liquid Glass */
+
+/* 1. Luminous Light Alabaster Hero with Studio Aura & Cutout Portrait */
 .home .hero {
-  background: linear-gradient(107deg, #f7f3ef 0%, #f7f3ef 58%, #eee4e4 58%, #eee4e4 100%);
+  position: relative;
+  overflow: clip;
+  margin-top: -5.2rem;
+  padding-top: 5.2rem;
+  min-height: min(780px, calc(100svh - 56px));
+  display: flex;
+  align-items: stretch;
+  background:
+    radial-gradient(ellipse 68% 74% at 76% 38%, rgb(232 192 202 / 0.44), transparent 68%),
+    radial-gradient(ellipse 56% 62% at 14% 84%, rgb(242 224 210 / 0.62), transparent 72%),
+    var(--paper);
+  color: var(--ink);
+  border-bottom: 1px solid var(--line);
 }
+
+.hero-aura {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.aura-layer {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(76px);
+  opacity: .55;
+}
+
+.aura-1 {
+  width: clamp(22rem, 42vw, 42rem);
+  height: clamp(22rem, 42vw, 42rem);
+  top: -10%;
+  right: 4%;
+  background: radial-gradient(circle, rgb(228 176 190 / 0.56), transparent 68%);
+}
+
+.aura-2 {
+  width: clamp(18rem, 34vw, 34rem);
+  height: clamp(18rem, 34vw, 34rem);
+  bottom: -18%;
+  left: -6%;
+  background: radial-gradient(circle, rgb(240 218 198 / 0.72), transparent 68%);
+}
+
+.aura-3 {
+  width: clamp(14rem, 26vw, 24rem);
+  height: clamp(14rem, 26vw, 24rem);
+  top: 40%;
+  left: 44%;
+  background: radial-gradient(circle, rgb(222 188 198 / 0.4), transparent 70%);
+}
+
 .home .hero-layout {
-  grid-template-columns: minmax(0, 1.13fr) minmax(0, .87fr);
-  gap: clamp(2.1rem, 7vw, 7.125rem);
-  padding-block: clamp(2.8rem, 6vw, 5.3rem);
+  position: relative;
+  z-index: 1;
+  width: min(1220px, calc(100% - 4.5rem));
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+  gap: clamp(1.8rem, 4.5vw, 4.2rem);
+  align-items: end;
+  padding-block: clamp(.9rem, 2vw, 1.85rem) 0;
 }
-.home .intro .eyebrow {
-  flex-wrap: wrap;
-  gap: .3rem .65rem;
-  font-size: .85rem;
-  letter-spacing: .065em;
+
+.home .intro {
+  align-self: center;
+  padding-bottom: clamp(1.5rem, 3.2vw, 2.75rem);
 }
-.home .intro .eyebrow span + span {
-  padding-left: .65rem;
-  border-left: 1px solid #ad969d;
-}
+
 .home .intro h1 {
-  font-size: clamp(2.65rem, 5.2vw, 4.8rem);
-  line-height: 1.13;
+  font-size: clamp(3.35rem, 6.4vw, 5.85rem);
+  line-height: .96;
+  letter-spacing: -.03em;
+  color: var(--ink);
 }
+
+.home .intro h1 em {
+  color: var(--accent);
+}
+
 .home .intro .lead {
-  margin: 1.25rem 0 1.55rem;
-  max-width: 41ch;
+  color: var(--ink-soft);
+  margin: 1.35rem 0 0;
+  max-width: 39ch;
+  font-size: clamp(1.06rem, 1.45vw, 1.2rem);
 }
+
 .home .hero-art {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
   margin: 0;
-  background: #fffaf8;
-  padding: .45rem;
-  border: 1px solid #d8c5cb;
-  border-radius: 12px;
-  box-shadow: 0 16px 44px #3d273019;
+  align-self: end;
 }
-.home .hero-art img {
-  aspect-ratio: 1 / 1.075;
-  border-radius: 7px;
-  border: 0;
-  object-position: center 38%;
+
+.home .hero-art::before {
+  content: "";
+  position: absolute;
+  inset: 2% -2% 2%;
+  border-radius: 50%;
+  background:
+    radial-gradient(ellipse 56% 52% at 50% 24%, rgb(255 253 251 / 0.85), transparent 68%),
+    radial-gradient(ellipse 70% 74% at 50% 50%, rgb(228 184 196 / 0.44), rgb(246 232 222 / 0.34) 54%, transparent 76%);
+  pointer-events: none;
+  z-index: 0;
 }
-.home .hero-actions .button, .featured-action .button { padding-inline: 1.3rem; }
-.featured-procedure { border-bottom: 1px solid var(--line); }
+
+.home .hero-art-frame {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+}
+
+.home .hero-art-frame:has(.portrait-photo) {
+  overflow: hidden;
+  border-radius: var(--radius-xl);
+  background: var(--surface);
+  box-shadow: 0 28px 64px -24px rgb(31 24 29 / 0.24), 0 0 0 1px rgb(255 255 255 / 0.82);
+}
+
+.home .hero-art img.portrait-cutout {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: clamp(27rem, calc(100svh - 155px), 42rem);
+  object-fit: contain;
+  object-position: center bottom;
+  filter: drop-shadow(0 18px 26px rgb(54 28 38 / 0.08));
+}
+
+.home .hero-art img.portrait-photo {
+  aspect-ratio: 4 / 5;
+  border-radius: 0;
+  object-position: center 14%;
+}
+
+/* 2. Light Luminous Kinetic Procedure Marquee */
+.procedure-marquee {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: .78rem clamp(1rem, 3vw, 2.5rem);
+  background: rgb(246 240 237 / 0.92);
+  color: var(--ink);
+  border-bottom: 1px solid var(--line);
+  overflow: hidden;
+}
+
+.marquee-viewport {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+
+.marquee-group {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding-right: 1.5rem;
+}
+
+.marquee-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.5rem;
+  white-space: nowrap;
+  font-family: var(--serif);
+  font-size: clamp(1.06rem, 1.55vw, 1.26rem);
+  font-style: italic;
+  color: var(--ink-soft);
+}
+
+.marquee-item::after {
+  content: "";
+  width: 5px;
+  height: 5px;
+  transform: rotate(45deg);
+  background: var(--accent);
+  opacity: .68;
+}
+
+/* 3. Alabaster Featured Monograph with 3-Tab Spec Switcher */
+.featured-procedure {
+  background:
+    radial-gradient(ellipse 60% 70% at 18% 50%, rgb(235 220 218 / 0.56), transparent 72%),
+    var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+
 .featured-layout {
   display: grid;
-  grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
+  grid-template-columns: minmax(0, 1.02fr) minmax(0, .98fr);
   align-items: center;
-  gap: clamp(1.8rem, 7vw, 6rem);
+  gap: clamp(2rem, 6.5vw, 5.75rem);
 }
-.featured-layout .procedure-figure { margin: 0; }
-.featured-layout .procedure-figure img { aspect-ratio: 4 / 3; }
-.featured-copy > p:not(.eyebrow) { color: var(--muted); max-width: 42ch; }
-.featured-action { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1.2rem; margin-top: 1.25rem; }
-.featured-action .text-link { text-decoration: underline; text-underline-offset: .22em; }
-.procedure-directory { background: var(--sand); border-bottom: 1px solid var(--line); }
-.directory-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .85rem; margin-top: 1.55rem; }
-.directory-card {
-  display: flex;
-  flex-direction: column;
-  gap: .5rem;
-  min-width: 0;
-  padding: 1.1rem;
-  background: var(--paper);
-  border: 1px solid var(--line);
-  border-radius: 9px;
-  color: var(--ink);
-  text-decoration: none;
-}
-.directory-card:hover { border-color: var(--accent); }
-.directory-card:hover h3 { text-decoration: underline; text-underline-offset: .2em; }
-.directory-card h3 { font-size: 1.25rem; }
-.directory-card p { margin: 0; color: var(--muted); line-height: 1.5; }
-.profile-band { background: var(--paper); }
-.profile-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(1.8rem, 7vw, 6rem); align-items: center; }
-.profile-layout > div > p:not(.eyebrow) { margin: 0; color: var(--muted); }
-.profile-layout .profile-link { color: var(--accent); }
-.home .evaluation .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.2rem, 3.6vw, 3.1rem); margin-top: 1.75rem; }
-.home .evaluation .steps > div { border: 0; border-top: 1px solid #8d7582; padding: .95rem 0 0; margin: 0; }
-.home .faq { border-top: 1px solid var(--line); }
 
-@media (max-width: 900px) {
-  .directory-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.featured-media {
+  position: relative;
 }
-@media (max-width: 650px) {
-  .home .hero { background: #f7f3ef; }
-  .home .hero-layout, .featured-layout, .profile-layout { grid-template-columns: 1fr; }
-  .home .hero-layout { padding-block: 2.2rem; gap: 1.55rem; }
-  .home .intro h1 { font-size: clamp(2.35rem, 9.3vw, 3.55rem); }
-  .home .hero-art { margin-inline: auto; }
-  .home .hero-art img { aspect-ratio: 5 / 5.15; }
-  .featured-copy { order: -1; }
-  .home .evaluation .steps { grid-template-columns: 1fr; }
+
+.featured-media .procedure-figure {
+  margin: 0;
 }
-@media (max-width: 360px) {
-  .directory-grid { grid-template-columns: 1fr; }
+
+.featured-media .procedure-media {
+  border-radius: var(--radius-xl);
+  box-shadow: 0 28px 66px -24px rgb(31 24 29 / 0.22), 0 0 0 1px rgb(255 255 255 / 0.72);
+}
+
+.featured-media .procedure-figure img {
+  aspect-ratio: 4 / 3;
+  border-radius: 0;
+}
+
+.media-glass-badge {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  z-index: 2;
+  padding: .38rem .85rem;
+  border-radius: var(--radius-pill);
+  background: rgb(255 253 251 / 0.78);
+  backdrop-filter: blur(18px) saturate(180%);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  box-shadow: var(--glass-specular), 0 6px 20px -8px rgb(31 24 29 / 0.22);
+  color: var(--ink);
+  font-size: .74rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+
+.featured-summary {
+  color: var(--muted);
+  max-width: 44ch;
+  margin: 1rem 0 0;
+}
+
+.spec-switcher {
+  display: grid;
+  gap: .85rem;
+  margin-top: 1.5rem;
+  max-width: 46ch;
+}
+
+.spec-panel {
+  padding: 1rem 1.2rem;
+  border-radius: var(--radius-md);
+  background: var(--glass-thick);
+  backdrop-filter: blur(var(--blur-sm)) saturate(160%);
+  -webkit-backdrop-filter: blur(var(--blur-sm)) saturate(160%);
+  box-shadow: var(--glass-specular), var(--ring), 0 10px 26px -16px rgb(31 24 29 / 0.14);
+}
+
+.spec-panel p {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: .95rem;
+  line-height: 1.6;
+}
+
+.featured-action {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .85rem 1.25rem;
+  margin-top: 1.6rem;
+}
+
+/* 4. Interactive Horizontal Procedure Showcase Explorer */
+.procedure-directory {
+  background:
+    radial-gradient(ellipse 65% 60% at 85% 45%, rgb(236 221 221 / 0.44), transparent 72%),
+    var(--paper);
+  border-bottom: 1px solid var(--line);
+  overflow-x: clip;
+}
+
+.showcase-section {
+  min-width: 0;
+}
+
+.showcase-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 1.5rem;
+  margin-top: 2rem;
+}
+
+.showcase-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: .65rem;
+}
+
+.showcase-count {
+  margin-right: .35rem;
+  font-size: .82rem;
+  font-weight: 600;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.showcase-rail {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: clamp(16.8rem, 23vw, 20.5rem);
+  gap: 1.15rem;
+  margin-top: 1.35rem;
+  padding: .35rem .15rem 1.35rem;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+  cursor: grab;
+}
+
+.showcase-rail::-webkit-scrollbar {
+  display: none;
+}
+
+.showcase-rail.is-dragging {
+  cursor: grabbing;
+  scroll-snap-type: none;
+}
+
+.showcase-card {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 5;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--surface);
+  box-shadow: 0 20px 44px -22px rgb(31 24 29 / 0.24), 0 0 0 1px rgb(255 255 255 / 0.65);
+  text-decoration: none;
+  color: var(--ink);
+  scroll-snap-align: start;
+}
+
+.showcase-card img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.showcase-card-glass {
+  position: absolute;
+  left: .75rem;
+  right: .75rem;
+  bottom: .75rem;
+  display: grid;
+  gap: .32rem;
+  padding: .92rem 1rem;
+  border-radius: var(--radius-md);
+  background: rgb(255 253 251 / 0.8);
+  backdrop-filter: blur(22px) saturate(185%);
+  -webkit-backdrop-filter: blur(22px) saturate(185%);
+  box-shadow: var(--glass-specular), 0 10px 26px -12px rgb(31 24 29 / 0.26);
+}
+
+.showcase-tag {
+  font-size: .68rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.showcase-card-glass h3 {
+  font-size: 1.35rem;
+  line-height: 1.12;
+  color: var(--ink);
+}
+
+.showcase-card-glass p {
+  margin: 0;
+  font-size: .8rem;
+  line-height: 1.42;
+  color: var(--ink-soft);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.showcase-more {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  margin-top: .2rem;
+  font-size: .78rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+/* 5. Asymmetric Profile Editorial Spread */
+.profile-band {
+  background:
+    radial-gradient(ellipse 55% 65% at 15% 40%, rgb(238 227 224 / 0.56), transparent 72%),
+    var(--paper);
+}
+
+.profile-layout {
+  display: grid;
+  grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
+  gap: clamp(2rem, 6.5vw, 5.75rem);
+  align-items: start;
+}
+
+.profile-inline-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45rem 1.25rem;
+  margin: 1.5rem 0 0;
+  padding-top: 1.15rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: .84rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.profile-inline-meta span + span {
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+}
+
+.profile-inline-meta span + span::before {
+  content: "·";
+  color: var(--line-strong);
+}
+
+.profile-body > p {
+  margin: 0;
+  font-size: clamp(1.06rem, 1.35vw, 1.18rem);
+  line-height: 1.78;
+  color: var(--ink-soft);
+  max-width: 50ch;
+}
+
+.profile-body .profile-link {
+  display: inline-flex;
+  margin-top: 1.65rem;
+}
+
+/* 6. Sticky Luminous Light Evaluation Chapter */
+.home .evaluation {
+  position: relative;
+  overflow: clip;
+  background: linear-gradient(180deg, #f7f1ee 0%, #f1e7e5 100%);
+  color: var(--ink);
+  border-block: 1px solid var(--line);
+}
+
+.eval-aurora {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 56% 68% at 16% 24%, rgb(228 186 196 / 0.36), transparent 68%),
+    radial-gradient(ellipse 54% 62% at 84% 76%, rgb(240 220 208 / 0.56), transparent 68%),
+    radial-gradient(ellipse 42% 50% at 52% 45%, rgb(220 182 194 / 0.24), transparent 72%);
+  z-index: 0;
+}
+
+.home .evaluation .wrap {
+  position: relative;
+  z-index: 1;
+}
+
+.evaluation-split {
+  display: grid;
+  grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr);
+  gap: clamp(2.2rem, 6vw, 5.5rem);
+  align-items: start;
+}
+
+.evaluation-sticky {
+  position: sticky;
+  top: 6.4rem;
+}
+
+.evaluation-lead {
+  margin: 1rem 0 0;
+  color: var(--ink-soft);
+  max-width: 36ch;
+}
+
+.eval-index {
+  list-style: none;
+  margin: 2rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: .65rem;
+}
+
+.eval-index li {
+  display: flex;
+  align-items: center;
+  gap: .8rem;
+  font-size: .88rem;
+  font-weight: 600;
+  color: rgb(34 28 32 / 0.45);
+  transition: color 220ms ease;
+}
+
+.eval-index li span {
+  font-family: var(--serif);
+  font-size: 1.15rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.eval-index li.is-active {
+  color: var(--ink);
+}
+
+.eval-index li.is-active span {
+  color: var(--accent);
+}
+
+.home .evaluation .steps {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.35rem;
+  margin-top: 0;
+}
+
+.home .evaluation .step-card {
+  position: relative;
+  overflow: hidden;
+  margin: 0;
+  border: 1px solid rgb(255 255 255 / 0.88);
+  border-radius: var(--radius-lg);
+  background: rgb(255 253 251 / 0.8);
+  backdrop-filter: blur(22px) saturate(180%);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+  box-shadow: var(--glass-specular), var(--ring), var(--glass-shadow);
+  padding: clamp(1.65rem, 3.2vw, 2.5rem);
+}
+
+.home .evaluation .step-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 0%), rgb(125 68 82 / 0.08), transparent 70%);
+  transition: opacity 220ms ease;
+}
+
+.home .evaluation .step-card:hover::before {
+  opacity: 1;
+}
+
+.home .step-num {
+  display: block;
+  margin-bottom: .9rem;
+  font-family: var(--serif);
+  font-size: 2.4rem;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.home .evaluation .step-card h3 {
+  font-size: clamp(1.55rem, 2.4vw, 2rem);
+}
+
+.home .evaluation .step-card p {
+  color: var(--ink-soft);
+  max-width: 46ch;
+}
+
+/* 7. 6-Tile Asymmetric Editorial Bento Gallery */
+.home .gallery-grid {
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-auto-rows: 13.5rem;
+  gap: 1rem;
+}
+
+.home .gallery-grid button:nth-child(1) {
+  grid-column: span 7;
+  grid-row: span 2;
+}
+
+.home .gallery-grid button:nth-child(2),
+.home .gallery-grid button:nth-child(3) {
+  grid-column: span 5;
+  grid-row: span 1;
+}
+
+.home .gallery-grid button:nth-child(n + 4) {
+  grid-column: span 4;
+  grid-row: span 1;
+}
+
+.home .gallery-grid img {
+  aspect-ratio: auto;
+  height: 100%;
+}
+
+/* 8. Home FAQ Sticky Layout */
+.home .faq {
+  border-top: 1px solid var(--line);
+}
+
+.home .faq-head {
+  position: sticky;
+  top: 6.4rem;
+}
+
+.home .faq-lead {
+  margin: .85rem 0 0;
+  color: var(--muted);
+  max-width: 28ch;
+}
+
+/* 9. Home Contact Atmospheric Canvas */
+.home .contact {
+  background:
+    radial-gradient(ellipse 68% 78% at 78% 28%, rgb(228 192 198 / 0.46), transparent 70%),
+    radial-gradient(ellipse 52% 60% at 15% 80%, rgb(237 224 216 / 0.62), transparent 72%),
+    var(--surface-rose);
+}
+
+@media (max-width: 920px) {
+  .evaluation-split {
+    grid-template-columns: 1fr;
+  }
+  .evaluation-sticky {
+    position: static;
+  }
+  .eval-index {
+    display: none;
+  }
+  .home .gallery-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: auto;
+  }
+  .home .gallery-grid button:nth-child(n) {
+    grid-column: auto;
+    grid-row: auto;
+  }
+  .home .gallery-grid img {
+    height: auto;
+    aspect-ratio: 4 / 3;
+  }
+}
+
+@media (max-width: 680px) {
+  .home .hero {
+    min-height: 0;
+    margin-top: -4.8rem;
+    padding-top: 4.8rem;
+  }
+  .home .hero-layout {
+    width: calc(100% - 1.75rem);
+    padding-block: 1.5rem 0;
+    gap: 1.4rem;
+  }
+  .home .hero-layout,
+  .featured-layout,
+  .profile-layout {
+    grid-template-columns: 1fr;
+  }
+  .home .intro {
+    padding-bottom: 0;
+  }
+  .home .intro h1 {
+    font-size: clamp(2.65rem, 11.2vw, 3.7rem);
+  }
+  .home .hero-art {
+    margin-inline: auto;
+    width: 100%;
+  }
+  .home .hero-art img.portrait-cutout {
+    height: min(26rem, 62svh);
+  }
+  .home .hero-art img.portrait-photo {
+    aspect-ratio: 4 / 4.65;
+  }
+  .featured-copy {
+    order: -1;
+  }
+  .showcase-rail {
+    grid-auto-columns: min(78vw, 18.5rem);
+  }
+  .home .faq-head {
+    position: static;
+  }
+  .home .gallery-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .media-glass-badge,
+  .spec-panel,
+  .showcase-card-glass,
+  .home .evaluation .step-card {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  .home .evaluation .step-card,
+  .media-glass-badge,
+  .spec-panel,
+  .showcase-card-glass {
+    background: var(--surface-elevated);
+  }
+}
+
+@media (prefers-contrast: more) {
+  .home .evaluation .step-card,
+  .media-glass-badge,
+  .spec-panel,
+  .showcase-card-glass {
+    background: var(--surface-elevated);
+    box-shadow: 0 0 0 2px var(--ink);
+  }
 }
