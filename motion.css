@@ -1,0 +1,104 @@
+.procedure-media {
+  display: block;
+  overflow: hidden;
+  border-radius: 6px;
+}
+
+.gallery-stage {
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  height: min(54vh, 32rem);
+  height: min(54dvh, 32rem);
+  overflow: hidden;
+  border-radius: 6px;
+  background: var(--sand);
+}
+
+.gallery-stage > img {
+  grid-area: 1 / 1;
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  object-fit: contain;
+  background: var(--sand);
+}
+
+.gallery-dialog figcaption {
+  min-block-size: 2.8em;
+  margin-top: .45rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root {
+    --motion-feedback: 140ms;
+    --motion-image: 220ms;
+    --motion-ease: cubic-bezier(.22, .65, .3, 1);
+  }
+
+  @view-transition {
+    navigation: auto;
+  }
+
+  ::view-transition-group(root),
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 170ms;
+    animation-timing-function: ease-in-out;
+  }
+
+  .gallery-dialog[open],
+  .mobile-menu[open] .mobile-menu-panel,
+  .faq details[open] p,
+  .whatsapp-custom[open] .whatsapp-field {
+    animation: reveal-panel var(--motion-feedback) var(--motion-ease) both;
+  }
+
+  .button {
+    transition: color var(--motion-feedback) ease, background-color var(--motion-feedback) ease,
+      border-color var(--motion-feedback) ease;
+  }
+
+  .text-link,
+  .site-nav a,
+  .contact-links a,
+  .footer-row a {
+    transition: color var(--motion-feedback) ease;
+  }
+
+  .directory-card,
+  .topic-grid article,
+  .gallery-grid button {
+    transition: border-color var(--motion-feedback) ease, box-shadow var(--motion-image) var(--motion-ease);
+  }
+
+  .procedure-media img,
+  .gallery-grid button img {
+    transition: scale var(--motion-image) var(--motion-ease);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  .directory-card:hover,
+  .topic-grid article:hover,
+  .gallery-grid button:hover {
+    box-shadow: 0 4px 14px #352b3414;
+  }
+
+  .topic-grid article:hover .procedure-media img,
+  .gallery-grid button:hover img {
+    scale: 1.015;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .directory-card,
+  .topic-grid article,
+  .gallery-grid button {
+    transition: none;
+  }
+}
+
+@keyframes reveal-panel {
+  from { opacity: .88; }
+  to { opacity: 1; }
+}
